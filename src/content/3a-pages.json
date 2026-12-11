@@ -1,0 +1,256 @@
+{
+  "dateModified": "2026-12-11",
+  "pages": [
+    {
+      "route": "/",
+      "title": "STL Viewer — Free 3D Viewer With Measurement",
+      "description": "Open STL files in your browser without uploading them. No signup, no watermark. Measure distance, bounding box, surface area and volume, then export a labeled PNG.",
+      "h1": "View and Measure STL Files in Your Browser",
+      "lead": "Drop an STL file to view it — nothing leaves your device.",
+      "sections": [
+        {
+          "id": "supported-formats",
+          "heading": "Supported formats",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Triovu opens both binary and ASCII STL files directly in your browser. Both variants store the same core geometry: a list of triangular facets defined by three vertices and a face normal, without color, texture, or assembly metadata."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Binary STL is the more compact format used by most CAD exports and 3D printing software because it packs each triangle into fixed-size numeric records. ASCII STL stores the same triangles as plain text, which makes files readable in a text editor but significantly larger for the same surface detail. Triovu detects the variant automatically when you drop a file onto the viewport or pick one from your computer."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Once loaded, you can inspect the model with orbit, zoom, and pan controls, snap to standard orthographic views, and switch display modes to check surface shading or triangle structure. Checking the mesh from top, front, side, and isometric angles helps you spot upside-down parts, rough curves, or stray triangles before moving on. A geometry panel lists basic mesh details alongside the model, and you can capture clean screenshots or expand to fullscreen for closer inspection. Only binary and ASCII STL files are supported in this viewer right now."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "measure-in-the-same-window",
+          "heading": "Measure in the same window",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Viewing a shape is often only half the check. Before printing a part, ordering a prototype, or sharing a quick dimension check with a colleague, you usually need real numbers. When you need full inspection tools, switch to the dedicated tool to "
+                },
+                {
+                  "text": "measure distance and volume",
+                  "href": "/stl-measurement/"
+                },
+                {
+                  "text": " without leaving Triovu or reloading your workflow elsewhere."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "On the measurement page, you can pick two points directly on the surface to read straight-line distance along with ΔX, ΔY, and ΔZ offsets. You also get axis-aligned bounding box (AABB) dimensions, total triangle surface area, and enclosed volume for closed meshes, plus interactive clipping planes to look inside hollow cavities and check internal features."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Because STL files do not store physical units, Triovu assumes millimeters by default and labels that assumption clearly. You can switch both source and display units among mm, cm, and inch; changing units updates the displayed readings rather than modifying the underlying vertex coordinates. When you finish checking a part, you can copy the measurement summary as plain text or export a labeled PNG with the current view, measurement lines, and callouts intact."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "your-file-never-leaves-the-browser",
+          "heading": "Your file never leaves the browser",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Unreleased enclosures, client fixtures, and custom mechanical parts often sit under strict confidentiality rules. Triovu reads and parses every STL file locally inside your browser tab. Your model is never uploaded to a server, never stored in cloud storage, and never routed through a remote backend."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "That local workflow also keeps the tool straightforward to use. There is no account to create, no signup wall before you inspect a file, no watermark stamped onto exported screenshots, and no per-export fee. Closing or refreshing the browser tab clears the loaded geometry from memory on your device."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Because parsing and rendering stay on your own machine, everything happens in one place from the moment you drop a file into the window. If you want to verify a quick visual detail, take a clean screenshot, or jump over to check dimensions and clipping sections, the entire inspection stays private by staying local—no uploads, no waiting on remote queues, and no copies left behind on someone else's server."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faqHeading": "Questions about STL files",
+      "faq": [
+        {
+          "question": "Are my STL files uploaded to a server?",
+          "answer": "No. Triovu reads and parses every STL file locally inside your browser. Your file never leaves your device, and nothing is sent to a remote server or saved in cloud storage. Closing or refreshing the browser tab clears the loaded model from local memory."
+        },
+        {
+          "question": "Which STL file formats are supported?",
+          "answer": "Triovu supports both binary STL and ASCII STL files. Both store a 3D surface as a mesh of triangles with vertex coordinates and face normals, and the viewer detects the variant automatically when you open a file. Other 3D formats are not currently supported."
+        },
+        {
+          "question": "Can I measure the volume of an STL model?",
+          "answer": "Yes. Use the measurement page to check enclosed volume alongside bounding box dimensions, surface area, and point-to-point distance. Volume is exact only for a closed, watertight, consistently oriented mesh. If the mesh has holes or open edges, Triovu labels the reading as Approx. (open mesh)."
+        },
+        {
+          "question": "Is Triovu free, and are there watermarks or signup requirements?",
+          "answer": "Triovu is free to use in your browser with no account, no signup, and no per-export fee. Screenshots and labeled PNG exports do not carry a watermark, so you can drop a file in, inspect or measure it, and save clean images right away."
+        }
+      ]
+    },
+    {
+      "route": "/stl-measurement/",
+      "title": "STL Measurement Tool — Measure a 3D Model Online",
+      "description": "Measure an STL model in your browser: point-to-point distance, ΔX/ΔY/Z, bounding box, surface area and volume. Files stay on your device.",
+      "h1": "Measure an STL Model Without Uploading It",
+      "lead": "Take measurements on a 3D model right here — no upload, no account.",
+      "sections": [
+        {
+          "id": "what-you-can-measure",
+          "heading": "What you can measure",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "The Triovu measurement workspace lets you inspect an STL model's geometry directly in your browser without uploading the file. Click two points on the mesh to measure point-to-point distance along with the ΔX, ΔY, and ΔZ components between them. Alongside custom distance checks, the panel reports the model's axis-aligned bounding box (AABB), total triangle surface area, and enclosed volume."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Understanding how each metric is calculated helps you read the numbers accurately. The bounding box is an axis-aligned bounding box measured along the model's X, Y, and Z axes—not a minimum oriented bounding box—so a part rotated at an angle will report a larger envelope than its tightest local dimensions. Surface area is calculated by summing the area of every triangle across the mesh, including any internal shells that exist in the file."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Volume is exact only for a closed, watertight, consistently oriented mesh where every edge connects cleanly and face normals point consistently outward. If a model contains holes, missing faces, self-intersections, or non-manifold edges, enclosed volume cannot be treated as reliable; for open meshes, Triovu displays the reading as Approx. (open mesh)."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "You can also enable clipping planes to cut visually through a model and inspect internal walls, ribs, or cavities. Take care when placing points on clipped or open models: clipping hides geometry for viewing rather than capping the cut or altering the original mesh, so confirm your pick lands on the intended surface. If you only need quick visual inspection without measurement overlays, you can head "
+                },
+                {
+                  "text": "back to the STL viewer",
+                  "href": "/"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "note": true,
+              "runs": [
+                {
+                  "text": "Measurements are visual estimates for reference only and not for engineering or manufacturing certification."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "units-and-the-stl-unit-problem",
+          "heading": "Units and the STL unit problem",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "One of the most common surprises with STL files is scale. Unlike formats that carry explicit physical scale headers, the STL specification stores raw numeric coordinates with no unit metadata. A cube written with a side length of 10 in an STL file could represent 10 millimeters, 10 centimeters, or 10 inches depending on how the exporting program saved it."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Triovu handles this openly rather than guessing silently. When you open a model, the interface assumes millimeters by default and labels that assumption clearly in the measurement controls. If your part appears unexpectedly tiny or oversized—for example, a 2-inch bracket reading as 2 mm—you can switch the source unit to inch or cm to match how the file was originally authored."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "You can also set the display unit independently among mm, cm, and inch. For instance, you might tell the tool that a file's source coordinates are in millimeters while displaying all distances, bounding box spans, surface areas, and volumes in inches for a shop review. Changing source or display units recalculates the displayed readings only; it never modifies the underlying vertex coordinates of your file."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "export-a-labeled-screenshot",
+          "heading": "Export a labeled screenshot",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Once your dimensions are on screen, sharing them should not require cropping a cluttered desktop window or retyping numbers by hand. Triovu includes two direct ways to take your results out of the browser while keeping the file local on your device."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "First, you can export a labeled PNG image of the current 3D view. The exported PNG captures the model from your active camera angle together with all placed measurement lines and distance labels, with no watermark added and no per-export fee. This gives you a clean visual record to attach to an email, print quote, or design review note."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Second, you can copy the measurement summary as plain text in a single click. The copied readout lists your active dimensions and measurements in the selected display unit so you can paste them straight into a spreadsheet, chat thread, or job ticket. Because every calculation, clipping view, and image export runs locally in the browser, you never upload your STL file or create an account to save your work."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faqHeading": "Measurement questions",
+      "faq": [
+        {
+          "question": "Why does my STL model show the wrong size, and how do units work?",
+          "answer": "STL files do not store unit metadata, so Triovu assumes millimeters by default and labels that assumption clearly. You can switch both the source unit and the display unit among mm, cm, and inch. Changing units updates the displayed readings without altering the underlying vertices in your file."
+        },
+        {
+          "question": "When is the STL volume measurement accurate, and what does Approx. (open mesh) mean?",
+          "answer": "Volume is exact only for a closed, watertight, consistently oriented triangle mesh. If a file has holes, missing faces, self-intersections, or non-manifold edges, enclosed volume is not reliable. When Triovu detects an open mesh, it marks the reading as Approx. (open mesh) to flag those topology limits."
+        },
+        {
+          "question": "How is surface area calculated on an STL model?",
+          "answer": "Triovu calculates surface area by summing the geometric area of every triangle in the loaded STL mesh. The result reflects the active source and display units and covers all triangles present in the file, including internal shells or overlapping faces if the exported geometry contains them."
+        },
+        {
+          "question": "What is included in the exported labeled PNG screenshot?",
+          "answer": "The exported PNG captures the current 3D viewport exactly as framed, including your model, active measurement lines, and on-screen distance labels. Exports are generated locally in your browser with no watermark, no account requirement, and no per-export fee, and you can also copy measurements as plain text."
+        },
+        {
+          "question": "Can I use these STL measurements for engineering or manufacturing certification?",
+          "answer": "No. Measurements are visual estimates for reference only and not for engineering or manufacturing certification. Accuracy depends on the triangle resolution of the STL mesh, point placement on clipped or angled surfaces, axis-aligned bounding box orientation, and whether the geometry is closed and manifold."
+        }
+      ]
+    }
+  ]
+}

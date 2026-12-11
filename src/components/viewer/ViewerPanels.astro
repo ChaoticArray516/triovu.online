@@ -1,0 +1,97 @@
+---
+const axes = ['x', 'y', 'z'] as const;
+const units = ['mm', 'cm', 'inch'];
+---
+
+<aside class="viewer__panels" aria-label="Model data">
+  <div class="panel" data-panel="stats">
+    <p class="panel__title">Geometry</p>
+    <dl class="stats">
+      <dt>Triangles</dt>
+      <dd data-stat="triangles">&mdash;</dd>
+      <dt>Bounding box (X &times; Y &times; Z)</dt>
+      <dd data-stat="bbox">&mdash;</dd>
+      <dt>Surface area</dt>
+      <dd data-stat="surface-area">&mdash;</dd>
+      <dt>Volume</dt>
+      <dd data-stat="volume">&mdash;</dd>
+    </dl>
+    <p class="stats__note" data-stat-note hidden></p>
+    <p class="stats__picking" data-picking-status hidden>Picking: &mdash;</p>
+  </div>
+
+  <fieldset class="panel" data-units>
+    <legend class="panel__title">Units</legend>
+    <p class="assumption" data-source-unit-assumption>
+      Assumed source unit: <span data-source-unit-label>mm</span>
+    </p>
+    <div class="field">
+      <label for="source-unit">Source unit</label>
+      <select id="source-unit" data-source-unit disabled>
+        {units.map((unit) => <option value={unit} selected={unit === 'mm'}>{unit}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="display-unit">Display unit</label>
+      <select id="display-unit" data-display-unit disabled>
+        {units.map((unit) => <option value={unit} selected={unit === 'mm'}>{unit}</option>)}
+      </select>
+    </div>
+  </fieldset>
+
+  <details class="panel panel--details" data-clipping>
+    <summary class="panel__title">Clipping planes</summary>
+    {
+      axes.map((axis) => (
+        <div class="clip">
+          <label class="chip">
+            <input type="checkbox" data-clip-enable={axis} disabled />
+            <span>{axis.toUpperCase()} plane</span>
+          </label>
+          <label class="sr-only" for={`clip-${axis}-position`}>
+            {axis.toUpperCase()} clipping position
+          </label>
+          <input
+            class="clip__range"
+            id={`clip-${axis}-position`}
+            type="range"
+            min="-1"
+            max="1"
+            step="0.01"
+            value="0"
+            data-clip-position={axis}
+            disabled
+          />
+          <button class="button button--compact" type="button" data-clip-flip={axis} disabled>
+            Flip {axis.toUpperCase()}
+          </button>
+        </div>
+      ))
+    }
+  </details>
+
+  <div class="panel" data-panel="measurements">
+    <p class="panel__title">Measurements</p>
+    <p class="measure-empty" data-measure-empty>No measurements yet.</p>
+    <ol class="measure-list" data-measure-list></ol>
+    <div class="measure-tools">
+      <div class="field field--inline">
+        <label for="snap-mode">Snap</label>
+        <select id="snap-mode" data-snap-mode disabled>
+          <option value="surface">Surface point</option>
+          <option value="vertex">Nearest vertex</option>
+        </select>
+      </div>
+      <button class="button button--compact" type="button" data-action="clear-measurements" disabled>
+        Clear
+      </button>
+    </div>
+    <button class="button" type="button" data-action="copy-measurements" disabled>
+      Copy measurements
+    </button>
+    <div class="clipboard-fallback" data-clipboard-fallback hidden>
+      <p>Clipboard access was denied. Select the text below and copy it manually.</p>
+      <pre class="clipboard-fallback__text" data-clipboard-text tabindex="0"></pre>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,71 @@
+---
+const views = [
+  { value: 'front', label: 'Front' },
+  { value: 'back', label: 'Back' },
+  { value: 'left', label: 'Left' },
+  { value: 'right', label: 'Right' },
+  { value: 'top', label: 'Top' },
+  { value: 'bottom', label: 'Bottom' },
+  { value: 'iso', label: 'Isometric' },
+];
+
+const displayModes = [
+  { value: 'solid', label: 'Solid' },
+  { value: 'wireframe', label: 'Wireframe' },
+  { value: 'xray', label: 'X-ray' },
+];
+
+const backgrounds = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+---
+
+<div class="viewer__toolbar" role="group" aria-label="Viewer controls" data-viewer-toolbar data-ready="false">
+  <button class="button button--compact" type="button" data-action="fit" disabled>Fit</button>
+
+  <div class="toolbar-field">
+    <label class="toolbar-field__label" for="viewer-view">View</label>
+    <select class="toolbar-field__select" id="viewer-view" data-view-select disabled>
+      {views.map((view) => <option value={view.value}>{view.label}</option>)}
+    </select>
+  </div>
+
+  <fieldset class="toolbar-group" data-display-mode>
+    <legend class="sr-only">Display mode</legend>
+    {
+      displayModes.map((mode) => (
+        <label class="chip">
+          <input type="radio" name="display-mode" value={mode.value} data-mode={mode.value} disabled />
+          <span>{mode.label}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <fieldset class="toolbar-group" data-background-control>
+    <legend class="sr-only">Canvas background</legend>
+    {
+      backgrounds.map((background) => (
+        <label class="chip">
+          <input
+            type="radio"
+            name="viewer-background"
+            value={background.value}
+            data-background-value={background.value}
+            disabled
+          />
+          <span>{background.label}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <button class="button button--compact" type="button" data-action="measure-toggle" aria-pressed="false" disabled>
+    Measure
+  </button>
+  <button class="button button--compact" type="button" data-action="snapshot" disabled>Snapshot</button>
+  <button class="button button--compact" type="button" data-action="fullscreen" disabled>Fullscreen</button>
+  <button class="button button--compact" type="button" data-action="cancel" disabled>Cancel</button>
+  <button class="button button--compact" type="button" data-action="retry" hidden disabled>Retry</button>
+</div>

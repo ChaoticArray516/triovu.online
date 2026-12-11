@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/seo/SeoHead.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { PageContent } from '../content/types';
+import type { RouteRecord } from '../data/routes';
+import type { JsonLdNode } from '../components/seo/schema';
+import { absoluteUrl } from '../data/site';
+
+interface Props {
+  page?: PageContent;
+  route?: RouteRecord;
+  graph?: JsonLdNode;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { page, route, graph, noindex = false } = Astro.props;
+const title = page?.title ?? Astro.props.title ?? 'Triovu';
+const description = page?.description ?? Astro.props.description;
+const canonical = route ? absoluteUrl(route.path) : undefined;
+const robots = noindex || route?.indexable === false ? 'noindex,follow' : 'index,follow';
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <SeoHead title={title} description={description} canonical={canonical} robots={robots} />
+    {graph && <JsonLd graph={graph} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <div class="shell">
+        <slot />
+      </div>
+    </main>
+    <SiteFooter />
+  </body>
+</html>

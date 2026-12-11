@@ -1,0 +1,9 @@
+---
+interface Props {
+  slot: 'below-canvas' | 'faq-gap';
+}
+
+const { slot } = Astro.props;
+---
+
+<div class="ad-slot" data-ad-slot={slot} aria-hidden="true"></div>

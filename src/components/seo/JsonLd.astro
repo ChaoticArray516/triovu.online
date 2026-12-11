@@ -1,0 +1,12 @@
+---
+import type { JsonLdNode } from './schema';
+
+interface Props {
+  graph: JsonLdNode;
+}
+
+const { graph } = Astro.props;
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={json}></script>

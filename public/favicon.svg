@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Triovu">
+  <rect width="32" height="32" rx="7" fill="#0f172a" />
+  <path d="M16 6.5 25 11.8v10.4L16 27.5 7 22.2V11.8z" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linejoin="round" />
+  <path d="M16 6.5 16 17m0 0 9-5.2M16 17l-9-5.2" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round" />
+</svg>

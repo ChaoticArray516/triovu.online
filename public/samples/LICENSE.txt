@@ -1,0 +1,18 @@
+Triovu example model — example-cube.stl
+
+Source: Self-generated for this project. The cube was produced programmatically
+from a 10 mm edge length and twelve triangles. No third-party model data,
+scans, textures, or downloaded assets were used.
+
+License: CC0 1.0 Universal (public domain dedication).
+You may copy, modify, and distribute this example file without attribution.
+
+File details:
+- Format: binary STL
+- Edge length: 10 mm
+- Triangles: 12
+- Size: 684 bytes
+- SHA-256: 5c89a2384c90884c7f8dc25bae376c9d5c17a245dcb512089887bea581f8837b
+
+The viewer treats STL coordinates as unitless and assumes millimetres by
+default. The sample is intended for interface and measurement checks only.

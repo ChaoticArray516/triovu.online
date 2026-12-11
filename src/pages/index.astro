@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolPage from '../components/ToolPage.astro';
+import { getPage } from '../content';
+import { requireDateModified, requireLiveRoute } from '../data/routes';
+import { buildGraph } from '../components/seo/schema';
+
+const route = requireLiveRoute('/');
+const page = getPage(route.path);
+const dateModified = requireDateModified(route);
+const graph = buildGraph({ path: route.path, dateModified, page, includeSiteEntities: true });
+---
+
+<BaseLayout page={page} route={route} graph={graph}>
+  <ToolPage page={page} dateModified={dateModified} />
+</BaseLayout>

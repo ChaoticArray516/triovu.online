@@ -1,0 +1,11 @@
+---
+import type { TextRun } from '../../content/types';
+
+interface Props {
+  runs: readonly TextRun[];
+}
+
+const { runs } = Astro.props;
+---
+
+{runs.map((run) => (run.href ? <a href={run.href}>{run.text}</a> : <Fragment>{run.text}</Fragment>))}

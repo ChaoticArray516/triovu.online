@@ -1,0 +1,36 @@
+---
+import { NAV_ROUTES } from '../data/routes';
+import { SITE_NAME } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href="/">
+      <img
+        class="brand__logo"
+        src="/brand/triovu-logo-horizontal.png"
+        alt={SITE_NAME}
+        width="600"
+        height="150"
+      />
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav" role="list">
+        {
+          NAV_ROUTES.map((route) => (
+            <li>
+              <a
+                href={route.path}
+                aria-current={route.path === currentPath ? 'page' : undefined}
+              >
+                {route.navLabel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

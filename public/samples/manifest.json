@@ -1,0 +1,11 @@
+{
+  "name": "Example cube",
+  "path": "/samples/example-cube.stl",
+  "description": "Programmatically generated 10 mm cube, binary STL, 12 triangles.",
+  "triangles": 12,
+  "sizeBytes": 684,
+  "sha256": "5c89a2384c90884c7f8dc25bae376c9d5c17a245dcb512089887bea581f8837b",
+  "source": "Self-generated for Triovu; no third-party model data.",
+  "license": "CC0 1.0 Universal (public domain dedication)",
+  "generator": "Node.js buffer writer using the cube face winding documented in the Triovu 3a implementation."
+}

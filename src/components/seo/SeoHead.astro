@@ -1,0 +1,35 @@
+---
+import { OG_IMAGE, SITE_NAME, absoluteUrl } from '../../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  robots: string;
+}
+
+const { title, description, canonical, robots } = Astro.props;
+const ogImageUrl = absoluteUrl(OG_IMAGE.path);
+---
+
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={robots} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{canonical && <meta property="og:url" content={canonical} />}
+{
+  OG_IMAGE.enabled && (
+    <>
+      <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+      <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+      <meta property="og:image:alt" content={OG_IMAGE.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}

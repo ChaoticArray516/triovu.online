@@ -1,0 +1,48 @@
+---
+import type { PageContent } from '../content/types';
+import AdSlot from './viewer/AdSlot.astro';
+import ViewerShell from './viewer/ViewerShell.astro';
+import FaqList from './seo/FaqList.astro';
+import RichText from './seo/RichText.astro';
+
+interface Props {
+  page: PageContent;
+  dateModified: string;
+}
+
+const { page, dateModified } = Astro.props;
+---
+
+<article class="tool">
+  <div class="tool__intro">
+    <h1>{page.h1}</h1>
+    <p class="tool__lead">{page.lead}</p>
+    <p class="tool__meta">Last updated: <time datetime={dateModified}>{dateModified}</time></p>
+  </div>
+
+  <ViewerShell route={page.route} />
+
+  <div class="prose" data-prose>
+    {
+      page.sections.map((section) => (
+        <section class="prose__section" data-section={section.id}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p
+              class:list={['prose__p', paragraph.note ? 'prose__note' : undefined]}
+              data-note={paragraph.note ? 'true' : undefined}
+            >
+              <RichText runs={paragraph.runs} />
+            </p>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+
+  <AdSlot slot="below-canvas" />
+
+  <FaqList heading={page.faqHeading} items={page.faq} />
+
+  <AdSlot slot="faq-gap" />
+</article>

@@ -1,0 +1,71 @@
+---
+import { STL_FORMAT } from '../../data/formats';
+import { MAX_FILE_LABEL } from '../../formats/stl';
+import ViewerToolbar from './ViewerToolbar.astro';
+import ViewerPanels from './ViewerPanels.astro';
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+---
+
+<section
+  class="viewer"
+  data-viewer-shell
+  data-viewer-route={route}
+  data-viewer-format={STL_FORMAT.id}
+  data-viewer-state="idle"
+  data-canvas-background="light"
+>
+  <div class="viewer__bar">
+    <div class="viewer__open">
+      <input
+        class="sr-only viewer__file"
+        id="stl-file-input"
+        type="file"
+        accept={STL_FORMAT.accept}
+        aria-describedby="viewer-drop-hint"
+        data-file-input
+      />
+      <label class="button button--primary" for="stl-file-input">Choose an STL file</label>
+      <p class="viewer__hint" id="viewer-drop-hint">Or drop an STL file onto the viewport.</p>
+    </div>
+    <ViewerToolbar />
+  </div>
+
+  <div class="viewer__body">
+    <div class="viewer__main">
+      <div
+        class="viewer__canvas"
+        data-canvas-host
+        data-drop-zone
+        data-canvas-background="light"
+        data-canvas-mode="solid"
+      >
+        <p class="viewer__placeholder" data-viewer-placeholder>No model loaded yet.</p>
+        <noscript>
+          <p class="viewer__noscript">
+            This viewer needs JavaScript. Your file is opened on your device and is never uploaded.
+          </p>
+        </noscript>
+      </div>
+      <div class="viewer__status">
+        <p class="viewer__status-text" data-status role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="viewer__model" data-model-label>No model loaded</p>
+        <p class="viewer__backend" data-backend>Renderer: starting…</p>
+        <label class="sr-only" for="viewer-progress">Loading progress</label>
+        <progress class="viewer__progress" id="viewer-progress" data-progress max="1" value="0" hidden></progress>
+        <p class="viewer__limit" data-limit-note>
+          Current local safety limit: {MAX_FILE_LABEL}. The maximum supported file size for this device has not been
+          verified yet.
+        </p>
+        <p class="viewer__privacy" data-privacy-note>Files stay on your device.</p>
+      </div>
+    </div>
+    <ViewerPanels />
+  </div>
+</section>
+
+<script src="../../scripts/viewer-page.ts"></script>
